@@ -10,7 +10,7 @@ Answer the user's question about sstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use sstack to fix this bug", is not a help question. Read [`coder-mode`](../coder-mode/SKILL.md), do the work under it, and mention once how to keep it on, per "Start a task" below.
 
-This file maps questions to the skills that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/shishirmehto/coder-stack/blob/main/` followed by its path from the repository root, such as `skills/coder-mode/SKILL.md`.
+This file maps questions to the skills that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/shishirmehto/sstack/blob/main/` followed by its path from the repository root, such as `skills/coder-mode/SKILL.md`.
 
 Every skill is also `/sstack:<name>`, and every agent is `sstack:<name>`. The short form, such as `/coder-mode`, works when no other installed skill has that name. When one does, give the user the namespaced form.
 
@@ -37,7 +37,7 @@ When the model sheet is missing and it matters, ask whether the user wants to pi
 
 ## Get set up
 
-1. Install in Claude Code with `/plugin marketplace add shishirmehto/coder-stack`, then `/plugin install sstack@sstack`. Restart Claude Code.
+1. Install in Claude Code with `/plugin marketplace add shishirmehto/sstack`, then `/plugin install sstack@sstack`. Restart Claude Code.
 2. Run [`/setup-sstack`](../setup-sstack/SKILL.md) in the project. It maps a model to each role and writes `.claude/sstack-models.md`, which takes effect at the next subagent spawn. The sheet is a repo file, so everyone who works in the repo shares it once it is committed. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/coder-mode`, a goal, and a check that can pass or fail.
 

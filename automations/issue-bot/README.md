@@ -2,7 +2,7 @@
 
 Two cloud scheduled tasks that work one Slack issue channel. Triage reads each new report and posts one verdict in its thread. Repro reproduces confirmed bugs through the app's real UI, verifies existing fixes, and may open a small draft pull request.
 
-The files here are a dormant pack. They aren't plugin skills and don't appear in the slash menu. Run `/sstack:setup-issue-bot` in the repository that should run the tasks. It copies this pack to `<repo>/.claude/automations/issue-bot/` and walks through the rest. The human walkthrough is [docs/automations.md](https://github.com/shishirmehto/coder-stack/blob/main/docs/automations.md) in the sstack repository.
+The files here are a dormant pack. They aren't plugin skills and don't appear in the slash menu. Run `/sstack:setup-issue-bot` in the repository that should run the tasks. It copies this pack to `<repo>/.claude/automations/issue-bot/` and walks through the rest. The human walkthrough is [docs/automations.md](https://github.com/shishirmehto/sstack/blob/main/docs/automations.md) in the sstack repository.
 
 ## What each task does
 

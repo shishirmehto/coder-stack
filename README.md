@@ -20,14 +20,14 @@ Skills live in [`skills/`](skills/), agents in [`agents/`](agents/), and the plu
 In Claude Code:
 
 ```
-/plugin marketplace add shishirmehto/coder-stack
+/plugin marketplace add shishirmehto/sstack
 /plugin install sstack@sstack
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install sstack --marketplace shishirmehto/coder-stack
+claude plugin install sstack --marketplace shishirmehto/sstack
 ```
 
 Restart Claude Code, then:
@@ -49,11 +49,11 @@ To update on startup instead, open `/plugin`, go to **Marketplaces**, select `ss
 
 ## Upgrade from coder-stack
 
-sstack was called coder-stack. The GitHub repository keeps its old address. If you installed the plugin under the old name, swap the marketplace and reinstall:
+sstack was called coder-stack. The GitHub repository moved with it, and GitHub redirects the old address. If you installed the plugin under the old name, swap the marketplace and reinstall:
 
 ```bash
 claude plugin marketplace remove coder-stack
-claude plugin marketplace add shishirmehto/coder-stack
+claude plugin marketplace add shishirmehto/sstack
 claude plugin install sstack@sstack
 ```
 
@@ -64,7 +64,7 @@ If you installed from a clone, pull `main` and use its path in the second comman
 Install from your clone instead of GitHub. A local directory marketplace loads in place, so your edits apply to every project without a push:
 
 ```bash
-claude plugin marketplace add ~/git/coder-stack
+claude plugin marketplace add ~/git/sstack
 ```
 
 ```bash
@@ -76,7 +76,7 @@ Edits take effect at the next session start, or run `/reload-plugins` in a runni
 To try a branch for one session without installing it:
 
 ```bash
-claude --plugin-dir ~/git/coder-stack
+claude --plugin-dir ~/git/sstack
 ```
 
 Before you push, check the manifests and run the script tests:
