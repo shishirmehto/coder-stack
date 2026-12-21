@@ -1,11 +1,11 @@
 ---
-name: setup-coder-stack
-description: Configure which Claude model coder-stack uses per role. Writes the repo's `.claude/coder-stack-models.md` sheet, which overrides the skill defaults. Use for /setup-coder-stack, "configure coder-stack models", or changing coder-stack's model choices.
+name: setup-sstack
+description: Configure which Claude model sstack uses per role. Writes the repo's `.claude/sstack-models.md` sheet, which overrides the skill defaults. Use for /setup-sstack, "configure sstack models", or changing sstack's model choices.
 ---
 
-# Setup coder-stack
+# Setup sstack
 
-Write `.claude/coder-stack-models.md`, the sheet that sets coder-stack's model per role in this repo. Every routed skill (`coder-mode`, `how`, `why`, `arena`, `swarm`, `architect`, `interrogate`, `reflect`) reads it when it spawns a subagent. A missing sheet or line falls back to that skill's default.
+Write `.claude/sstack-models.md`, the sheet that sets sstack's model per role in this repo. Every routed skill (`coder-mode`, `how`, `why`, `arena`, `swarm`, `architect`, `interrogate`, `reflect`) reads it when it spawns a subagent. A missing sheet or line falls back to that skill's default.
 
 ## Steps
 
@@ -17,7 +17,7 @@ Reasoning effort is not per-subagent in Claude Code. It follows the session's ef
 
 ### 2. Load current state
 
-The defaults are the sheet shown in step 4. If `.claude/coder-stack-models.md` exists, read it and treat its role values as the current choices. A line whose role is not in step 4 is from a retired role. Drop it.
+The defaults are the sheet shown in step 4. If `.claude/sstack-models.md` exists, read it and treat its role values as the current choices. If only `.claude/coder-stack-models.md` exists, the sheet from before the plugin was renamed, read that one instead. A line whose role is not in step 4 is from a retired role. Drop it.
 
 ### 3. Show the roles and confirm
 
@@ -25,10 +25,10 @@ Show every role with its model and list each line step 2 dropped. Ask with AskUs
 
 ### 4. Write the sheet
 
-Overwrite the whole file so re-runs stay idempotent. Shape:
+Overwrite the whole file so re-runs stay idempotent. Then delete `.claude/coder-stack-models.md` if it exists, because no skill reads it any more. Shape:
 
 ```
-# coder-stack model configuration. One line per role. Delete a line to fall back to the skill default.
+# sstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # Valid values: opus, sonnet, haiku, fable, inherit-parent, auto. Alias entries in a panel list still count toward its fan-out.
 feature, refactoring: sonnet
 bug-fix: sonnet

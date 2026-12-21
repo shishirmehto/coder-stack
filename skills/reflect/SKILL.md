@@ -23,7 +23,7 @@ That covers the legacy flat (`<id>.jsonl`), current nested (`<id>/<id>.jsonl`), 
 
 One message, three `Agent` calls, `subagent_type: general-purpose`. Reviewers need MCP access to look up the tickets, chat threads, and observability traces the transcript references, and `general-purpose` has it.
 
-Each reviewer and the synthesizer name a role line in the `.claude/coder-stack-models.md` sheet and a default. Set `model` to that line's value, or to the default if the sheet or the line is missing. Leave `model` unset when the value is `auto` or `inherit-parent`. If the Agent tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message.
+Each reviewer and the synthesizer name a role line in the `.claude/sstack-models.md` sheet and a default. Set `model` to that line's value, or to the default if the sheet or the line is missing. Leave `model` unset when the value is `auto` or `inherit-parent`. If the Agent tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message.
 
 | Lens | Role line | Default `model` | Prompt template |
 |---|---|---|---|
@@ -50,7 +50,7 @@ File each Backlog item to your team's devex or backlog tracker without waiting. 
 Never edit a skill under `~/.claude/plugins/cache/`. Before approval, show each edit's destination and whether it will take effect:
 
 - **A skill the user owns** (`.claude/skills/<skill>/` or `~/.claude/skills/<skill>/`): edit it in place.
-- **A plugin skill, such as a `coder-stack:` one:** a copy in `.claude/skills/<skill>/` or `~/.claude/skills/<skill>/` registers under the short name, without the plugin prefix. It runs only when something invokes that short name, such as `/how`. A caller that names `coder-stack:<skill>`, and every plugin file read by path, keep using the plugin's version. A copy of coder-mode, for example, runs when the user types `/coder-mode`, but not for `/coder-stack:coder-mode` or for the coder-agent, which reads the plugin's coder-mode by path. When the user has a checkout of the plugin's source, edit the skill there and refresh the plugin instead. Otherwise copy the skill folder, edit the copy, and tell the user which callers will still see the old version.
+- **A plugin skill, such as an `sstack:` one:** a copy in `.claude/skills/<skill>/` or `~/.claude/skills/<skill>/` registers under the short name, without the plugin prefix. It runs only when something invokes that short name, such as `/how`. A caller that names `sstack:<skill>`, and every plugin file read by path, keep using the plugin's version. A copy of coder-mode, for example, runs when the user types `/coder-mode`, but not for `/sstack:coder-mode` or for the coder-agent, which reads the plugin's coder-mode by path. When the user has a checkout of the plugin's source, edit the skill there and refresh the plugin instead. Otherwise copy the skill folder, edit the copy, and tell the user which callers will still see the old version.
 
 Never open a PR or push.
 

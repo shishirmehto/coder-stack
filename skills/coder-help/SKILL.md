@@ -1,18 +1,18 @@
 ---
 name: coder-help
-description: Guides users through coder-stack setup, /coder-mode, and picking the skill, playbook, or principle for a task. Type /coder-help with a question.
+description: Guides users through sstack setup, /coder-mode, and picking the skill, playbook, or principle for a task. Type /coder-help with a question.
 disable-model-invocation: true
 ---
 
 # Coder help
 
-Answer the user's question about coder-stack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a coder-stack run spends real tokens, so let them send the prompt.
+Answer the user's question about sstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and an sstack run spends real tokens, so let them send the prompt.
 
-A message that asks for work, such as "use coder-stack to fix this bug", is not a help question. Read [`coder-mode`](../coder-mode/SKILL.md), do the work under it, and mention once how to keep it on, per "Start a task" below.
+A message that asks for work, such as "use sstack to fix this bug", is not a help question. Read [`coder-mode`](../coder-mode/SKILL.md), do the work under it, and mention once how to keep it on, per "Start a task" below.
 
-This file maps questions to the skills that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/shishirmehto/coder-stack/blob/main/` followed by its path from the repository root, such as `skills/coder-mode/SKILL.md`.
+This file maps questions to the skills that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/shishirmehto/sstack/blob/main/` followed by its path from the repository root, such as `skills/coder-mode/SKILL.md`.
 
-Every skill is also `/coder-stack:<name>`, and every agent is `coder-stack:<name>`. The short form, such as `/coder-mode`, works when no other installed skill has that name. When one does, give the user the namespaced form.
+Every skill is also `/sstack:<name>`, and every agent is `sstack:<name>`. The short form, such as `/coder-mode`, works when no other installed skill has that name. When one does, give the user the namespaced form.
 
 ## Find out what they need
 
@@ -22,28 +22,28 @@ Infer the need from the message and the conversation. A named situation, such as
 - Start a task with `/coder-mode`
 - Pick a skill for a situation
 - Fix a run that went wrong
-- Make coder-stack my own
+- Make sstack my own
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No `.claude/coder-stack-models.md` in the project means `/setup-coder-stack` hasn't run here, so every role uses its default model.
+- No `.claude/sstack-models.md` in the project means `/setup-sstack` hasn't run here, so every role uses its default model.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
 When the model sheet is missing and it matters, ask whether the user wants to pick a model for each role now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
-- Now: give them `/setup-coder-stack` to type, and answer their question too.
-- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-coder-stack`.
+- Now: give them `/setup-sstack` to type, and answer their question too.
+- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-sstack`.
 
 ## Get set up
 
-1. Install in Claude Code with `/plugin marketplace add shishirmehto/coder-stack`, then `/plugin install coder-stack@coder-stack`. Restart Claude Code.
-2. Run [`/setup-coder-stack`](../setup-coder-stack/SKILL.md) in the project. It maps a model to each role and writes `.claude/coder-stack-models.md`, which takes effect at the next subagent spawn. The sheet is a repo file, so everyone who works in the repo shares it once it is committed. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
+1. Install in Claude Code with `/plugin marketplace add shishirmehto/sstack`, then `/plugin install sstack@sstack`. Restart Claude Code.
+2. Run [`/setup-sstack`](../setup-sstack/SKILL.md) in the project. It maps a model to each role and writes `.claude/sstack-models.md`, which takes effect at the next subagent spawn. The sheet is a repo file, so everyone who works in the repo shares it once it is committed. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/coder-mode`, a goal, and a check that can pass or fail.
 
-Installing changes nothing until a skill loads. Most workflow skills load only when the user types them or when `/coder-mode` runs them. The principle skills, `/setup-coder-stack`, and the skills that `/coder-mode` hands off to can also load on their own when a request matches their description. The [README](../../README.md) covers install, updates, and working from a local clone. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+Installing changes nothing until a skill loads. Most workflow skills load only when the user types them or when `/coder-mode` runs them. The principle skills, `/setup-sstack`, and the skills that `/coder-mode` hands off to can also load on their own when a request matches their description. The [README](../../README.md) covers install, updates, and working from a local clone. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. coder-stack spends extra tokens on subagents and review panels. Rerun `/setup-coder-stack` and pick cheaper models, such as `sonnet` or `haiku`. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Reasoning effort follows the session's effort setting, not the sheet. Save `/coder-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. sstack spends extra tokens on subagents and review panels. Rerun `/setup-sstack` and pick cheaper models, such as `sonnet` or `haiku`. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Reasoning effort follows the session's effort setting, not the sheet. Save `/coder-mode` for work that needs rigor.
 
 ## Start a task with `/coder-mode`
 
@@ -52,9 +52,9 @@ If cost is the worry, say where the tokens go and how to spend fewer. coder-stac
 Whether `/coder-mode` stays on depends on how the user starts it:
 
 - Typing `/coder-mode` loads the skill into the chat. Its hold weakens as the chat grows long or gets compacted, so start each new task with `/coder-mode`.
-- `claude --agent coder-stack:coder-agent` runs the whole session as the coder agent, which reads `/coder-mode` before any work.
+- `claude --agent sstack:coder-agent` runs the whole session as the coder agent, which reads `/coder-mode` before any work.
 
-Mid-chat, "new task" makes the mode match a fresh playbook. `/coder-mode` already uses `coder-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "coder-stack:coder-agent"`.
+Mid-chat, "new task" makes the mode match a fresh playbook. `/coder-mode` already uses `coder-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: "sstack:coder-agent"`.
 
 ## Pick a skill
 
@@ -90,14 +90,14 @@ The default answer is `/coder-mode`, which runs most of the others when its step
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Pick a model for each role | [`/setup-coder-stack`](../setup-coder-stack/SKILL.md) |
+| Pick a model for each role | [`/setup-sstack`](../setup-sstack/SKILL.md) |
 | Build a page or dashboard whose buttons start a cloud scheduled task | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Have cloud tasks triage Slack bug reports and reproduce them into draft pull requests | [`/setup-issue-bot`](../setup-issue-bot/SKILL.md) |
 | Run work unattended, or decide what auto mode may do | [`docs/automations.md`](../../docs/automations.md) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
-| Find their way around coder-stack | `/coder-help` |
+| Find their way around sstack | `/coder-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
 
@@ -110,11 +110,11 @@ Close calls:
 - `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.
 
-Not in coder-stack:
+Not in sstack:
 
 - `/simplify`, `/run`, and `/loop` are Claude Code built-ins. `/coder-mode` uses them for cleanup before a commit, for driving an app, and for long runs.
-- `skill-creator` is a separate plugin. coder-stack uses it when it is installed.
-- coder-stack has no `/orchestrate` skill. Orchestrate is a `/coder-mode` playbook. If the slash menu shows `/orchestrate`, another plugin provides it.
+- `skill-creator` is a separate plugin. sstack uses it when it is installed.
+- sstack has no `/orchestrate` skill. Orchestrate is a `/coder-mode` playbook. If the slash menu shows `/orchestrate`, another plugin provides it.
 
 ## Playbooks and principles
 
@@ -129,7 +129,7 @@ Playbooks are step lists inside `/coder-mode`, not skills, so they have no slash
 
 Playbooks run only inside `/coder-mode`. Without it, a phrase such as "babysit this pr" is an ordinary request. The Playbooks section of [`coder-mode`](../coder-mode/SKILL.md) lists every playbook and when it applies.
 
-coder-stack has no planning skill. Claude Code's plan mode works alongside it. For work that spans phases or stacked PRs, asking `/coder-mode` for a plan runs the [Multi-phase plan playbook](../coder-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
+sstack has no planning skill. Claude Code's plan mode works alongside it. For work that spans phases or stacked PRs, asking `/coder-mode` for a plan runs the [Multi-phase plan playbook](../coder-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
 Principles are one-rule skills that `/coder-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." Typing `/principle-<name>` still loads one on demand. The Principles section of [`coder-mode`](../coder-mode/SKILL.md) lists them, each with when it applies.
 
@@ -137,19 +137,19 @@ Principles are one-rule skills that `/coder-mode` reads and cites in its replies
 
 | Symptom | Fix |
 |---|---|
-| The mode stopped applying after a few turns | The skill's hold weakens in a long or compacted chat. Start each task with `/coder-mode`, or run the session with `claude --agent coder-stack:coder-agent`. |
+| The mode stopped applying after a few turns | The skill's hold weakens in a long or compacted chat. Start each task with `/coder-mode`, or run the session with `claude --agent sstack:coder-agent`. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
-| A new model choice had no effect | Each subagent spawn reads the sheet. Check that `.claude/coder-stack-models.md` is in the project the chat runs in, and that the role line uses a valid value. |
+| A new model choice had no effect | Each subagent spawn reads the sheet. Check that `.claude/sstack-models.md` is in the project the chat runs in, and that the role line uses a valid value. |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Most workflow skills load only when the user types them or when `/coder-mode` runs them, and it doesn't run every skill. |
-| The same skill shows up twice in the slash menu | Another copy is installed, often an older project copy in `.claude/skills/`. Use the `/coder-stack:<name>` form, or remove the old copy. |
+| The same skill shows up twice in the slash menu | Another copy is installed, often an older project copy in `.claude/skills/`. Use the `/sstack:<name>` form, or remove the old copy. |
 | Parallel agents overwrote each other | Give each agent its own worktree, with `isolation: "worktree"` on the Agent call. |
 | An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. The Autonomous run playbook covers the setup. |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
 
 For a run that drifts, [`references/prompting.md`](references/prompting.md) has one-line steers, and [`references/recipes.md`](references/recipes.md) has prompts worth copying.
 
-## Make coder-stack my own
+## Make sstack my own
 
 - [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/coder-mode`.
 - [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.

@@ -1,6 +1,6 @@
-# coder-stack port notes
+# sstack port notes
 
-Ships as the `coder-stack` Claude Code plugin, with skills in `skills/` and agents in `agents/`. Entry point is `/coder-stack:coder-mode`.
+Ships as the `sstack` Claude Code plugin, with skills in `skills/` and agents in `agents/`. Entry point is `/sstack:coder-mode`.
 
 ## What changed from upstream
 
@@ -10,7 +10,7 @@ Ships as the `coder-stack` Claude Code plugin, with skills in `skills/` and agen
 | `Task` tool, `generalPurpose`, `AskQuestion` | `Agent` tool, `general-purpose`, `AskUserQuestion` |
 | `readonly: true` subagents | `general-purpose` with a no-edit prompt |
 | cloud agents (`environment: "cloud"`) | background agents with `isolation: "worktree"` |
-| Cursor models rule in `~/.cursor/rules/` + reasoning budget | `.claude/coder-stack-models.md`, no budget (effort follows the session) |
+| Cursor models rule in `~/.cursor/rules/` + reasoning budget | `.claude/sstack-models.md`, no budget (effort follows the session) |
 | models: opus / gpt-sol / grok | `opus` / `fable` / `sonnet` |
 | `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.claude/projects/<slug>/<session-id>.jsonl` |
 | `cursor-team-kit` `deslop`, `control-ui`, `control-cli` | built-in `/simplify`, browser tools, `/run` |
