@@ -2,7 +2,7 @@
 
 **You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
 
-1. Capture a baseline trace via the matching control skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
+1. Capture a baseline trace via the matching control skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill. When its data is too small to show the cost (an empty or seeded database, a list query whose cost grows with OFFSET or with other tenants' rows), the baseline is a read-only `EXPLAIN ANALYZE` on production-sized data at representative depths. When other sessions share the machine (parallel owners, a full test gate running), run an A/A comparison first and claim only deltas above that noise floor. Run perf lanes and full test gates one at a time, not side by side.
 2. `how` to ground hypotheses. Don't claim a perf ceiling without running it first.
    Try the performance mantras in order, cheapest first:
    1. Don't do it. Stop work whose result nothing uses rather than cheapening it.

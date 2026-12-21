@@ -26,7 +26,7 @@ Remaining triggers:
 - Docs, RFCs, readmes, PR descriptions, or commit messages → the **technical-writing** skill (`/technical-writing`).
 - Before commit → the built-in `/simplify` skill.
 - Before review → the **no-comments** skill (`/no-comments`).
-- Shipping UI / IDE / CLI → the matching control surface. The built-in `/run` skill launches and drives CLIs, TUIs, and servers. The browser tools drive browser and web UIs. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
+- Shipping UI / IDE / CLI → the matching control surface. The built-in `/run` skill launches and drives CLIs, TUIs, and servers. The browser tools drive browser and web UIs. When the repo ships its own `verify-<app>` skill, that skill is the control surface for that app: run it, and say in any "done", "ready" or "reviewed" reply whether it ran and what it could not cover. For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
 - Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → the **benchmark-checklist** skill before you report or act on the number.
 - Any PR-status request ("babysit this", "get it green", "address the bugbot comments", and most often "check on PR X" or "anything outstanding on X") → the **Babysit** playbook (`playbooks/babysit.md`). Never triggered by merely opening a PR. Declare its mode before polling. The playbook's step 1 owns the request-to-mode mapping. Reaching for `drive` inside a phase agent stops that agent finishing its turn.
 - Asked to land or ship a green stack → the **Shipping** playbook (`playbooks/shipping.md`). Green is not safe. Nothing gets armed before an independent per-PR verdict, and only the contiguous verified run from the root lands.
@@ -79,11 +79,13 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**This repo's rules win.** Where this skill conflicts with the repo's `CLAUDE.md`, `CLAUDE.md` governs. Ask before building on an ambiguous reading. Never bypass hooks. On a repo with no required checks, never `gh pr merge --auto`: it merges at once. Use `gh pr checks <pr> --watch && gh pr merge <pr>`.
+**This repo's rules win.** Where this skill conflicts with the repo's `CLAUDE.md`, `CLAUDE.md` governs. Ask before building on an ambiguous reading. Never bypass hooks. On a repo with no required checks, never `gh pr merge --auto`: it merges at once. Use `gh pr checks <pr> --watch && gh pr merge <pr> <method>` with the repo's merge method (Shipping step 4).
 
 **Just do it.** Use any MCP tool. Reversible local work and read-only lookups proceed without asking. Posting to team chat, updating tickets, and other outward-facing actions need the user's direction.
 
 **Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+
+**A refusal ends that route.** When the permission classifier refuses a merge, deploy, prod read or write, or credential access, do not retry it, rephrase it, or reach the same effect another way, even though the refusal text says you may try other tools. Ask the user once for an approval that names the action and its target ("merge PR #198 into main with a merge commit"), then run it once. If it is refused again, hand the user the exact command to run with `!`, filled in and runnable as pasted, with the output to expect. Afterwards, confirm the end state yourself (PR state, run status, row count) before you report it done.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
@@ -100,6 +102,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said. A second opinion is the same prompt against a different model. Agreement is high-signal.
 
 **Fresh subagents by default.** Give new work to a fresh subagent with consolidated scope, meaning the original brief, every later directive, and the prior agent's report and branch. This holds for a fix round, a follow-up, a retry, and the next queue item. Continue an existing subagent with `SendMessage`, or queue a follow-up on it, only when the new work strictly needs state that lives in that agent and is costly to move: its local checkout, its uncommitted changes, or a process it still runs, such as a dev server, a simulator, or a babysit watcher. A stop or hold order to a running agent is not reuse. A role such as a PR owner outlives its agent. Once that agent returns, a fresh agent takes the role's next round. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary.
+
+**A session you start does not inherit this skill.** A session started with `start_session` (or any new chat) runs without coder-mode, and coder-mode is user-only, so the child cannot load it with the Skill tool and must not `cat` its SKILL.md as a workaround. Write the brief so the child does its code work through `subagent_type: "coder-stack:coder-agent"`, name the playbook it follows, and list the gates you expect (review, verification, the repo's test gate). When the child reports, check that those gates ran before you build on its result.
 
 ## Writing the reply
 
