@@ -1,6 +1,6 @@
 # Third-party notices
 
-Many of the skills, agents, playbooks, and scripts in this repository are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, used under this license:
+Many of the skills, agents, playbooks, and scripts in this repository are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. `ruminate` and `go-best-practices` are adapted from Lauren Tan's [noodle](https://github.com/poteto/noodle). Both projects are used under this license:
 
 ```text
 MIT License

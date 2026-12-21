@@ -79,6 +79,7 @@ The default answer is `/coder-mode`, which runs most of the others when its step
 | Have several Claude models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |
 | Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |
 | Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
+| Apply Go rules to `.go` work | [`/go-best-practices`](../go-best-practices/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |
 | Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |
@@ -97,6 +98,7 @@ The default answer is `/coder-mode`, which runs most of the others when its step
 | Run work unattended, or decide what auto mode may do | [`docs/automations.md`](../../docs/automations.md) |
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
+| Find what they keep correcting across all of this project's past chats, and write it down once | [`/ruminate`](../ruminate/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
 | Cut agent-facing docs, rules, and skills: turn enforceable rules into checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
 | Find their way around coder-stack | `/coder-help` |
@@ -110,6 +112,7 @@ Close calls:
 - `/architect` implements right after it settles the design. Add "with checkpoint" to review the design before it writes code.
 - `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
+- `/reflect` learns from this chat. `/ruminate` learns from patterns across the project's past chats.
 - `/sharpen` deepens a prompt that already names the right problem. `/reframe` finds the right words when the user can only describe it loosely.
 - `/correct` starts from mistakes agents repeat and encodes fixes. `/no-prose` starts from the existing docs, rules, and skills and deletes what does not earn its place.
 - `/figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.

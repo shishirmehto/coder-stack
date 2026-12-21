@@ -50,4 +50,5 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/coder-mode full autopilot on this queue. each item is independent.`
 - `/coder-mode autopilot these changes, but don't merge. i'll land them.`
 - `/reflect capture what we learned so the next run doesn't repeat it.` Approve only edits that change a future decision.
+- `/ruminate the last 90 days. what do i keep correcting?` Run it now and then, not after every task.
 - `/bro` restates the last reply in plain words.

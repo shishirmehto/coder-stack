@@ -71,3 +71,13 @@ jobs:
       - run: npm install
       # The tests that run TLC skip, because TLA2TOOLS is not set.
       - run: npm test
+
+  test-ruminate:
+    name: Test ruminate script
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 skills/ruminate/scripts/test_extract_conversations.py

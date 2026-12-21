@@ -32,6 +32,16 @@ Also changed:
 - Upstream `bf0c7cd` and `2f87c85` cut most skills to much shorter texts, removed the subagents from `how`, `why`, `reflect`, and `architect`, and dropped the Orchestrate playbook. coder-stack keeps the longer versions, which carry its own session lessons.
 - Upstream's default models are not used. `/setup-coder-stack` owns the defaults here.
 
+## Skills from Lauren Tan's other repositories
+
+Reviewed [noodle](https://github.com/poteto/noodle) at `82d2921` (2026-03-19) and [brainmaxxing](https://github.com/poteto/brainmaxxing) at `ec4d8e4` (2026-02-27).
+
+- Ported from noodle: `ruminate`, which now writes to skills, rules, and memory instead of a `brain/` folder, and `go-best-practices`.
+- Already covered here: `review` and `adversarial-review` (`interrogate`), `plan` and `execute` (the `coder-mode` playbooks), `debugging` (the bug fix playbook), `testing` (`tdd`), `ts-best-practices`, `reflect`, `unslop`.
+- Tied to noodle or to a `brain/` folder: `brain`, `meditate`, `todo`, `refine`, `schedule`, `quality`, `oops`, `noodle`, `worktree`.
+- Not reviewed for origin and license, or adapted from other authors: `react-best-practices` (from Vercel), `frontend-design`, `skill-creator`, `interaction-design`, `make-interfaces-feel-better`, `ast-grep`, `find-skills`. Get these from their own authors.
+- Skipped as project conventions: `commit`, `codex`.
+
 ## Bring in upstream changes
 
 Last reviewed upstream commit: `aa9d1df` (2026-12-03).
