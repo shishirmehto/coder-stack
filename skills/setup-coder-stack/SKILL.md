@@ -11,9 +11,9 @@ Write `.claude/coder-stack-models.md`, the sheet that sets coder-stack's model p
 
 ### 1. Know the valid values
 
-The Agent tool's `model` accepts `opus`, `sonnet`, `haiku`, and `fable`. Each is its own family. The aliases `inherit-parent` and `auto` are also valid. Both mean the role runs on the parent chat model, so omit `model` on the Agent call. Never write any other value.
+The Agent tool's `model` accepts `opus`, `sonnet`, `haiku`, and `fable`. Each is its own family. The aliases `inherit-parent` and `auto` are also valid. Both mean the role runs on the parent chat model, so omit `model` on the Agent call. Never write any other model.
 
-Reasoning effort is not per-subagent in Claude Code. It follows the session's effort setting, so this sheet sets no budget.
+A real model can carry an effort after a space, such as `opus xhigh`. The Agent tool's `effort` accepts `low`, `medium`, `high`, `xhigh`, and `max`, and needs Claude Code 2.1.292 or later. Which levels work depends on the model. Without an effort, the role runs at the subagent's usual level. An alias never carries one.
 
 ### 2. Load current state
 
@@ -21,7 +21,7 @@ The defaults are the sheet shown in step 4. If `.claude/coder-stack-models.md` e
 
 ### 3. Show the roles and confirm
 
-Show every role with its model and list each line step 2 dropped. Ask with AskUserQuestion whether to accept as-is or change specific roles, offering the four models plus `inherit-parent`. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only entries from a family other than the parent's, in list order, so order it by preference. An `inherit-parent` or `auto` entry never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+Show every role with its model and list each line step 2 dropped. Ask with AskUserQuestion whether to accept as-is or change specific roles, offering the four models plus `inherit-parent`. Mention that a role can also set an effort, and add one only when the user asks. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only entries from a family other than the parent's, in list order, so order it by preference. An `inherit-parent` or `auto` entry never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Write the sheet
 
@@ -29,7 +29,7 @@ Overwrite the whole file so re-runs stay idempotent. Shape:
 
 ```
 # coder-stack model configuration. One line per role. Delete a line to fall back to the skill default.
-# Valid values: opus, sonnet, haiku, fable, inherit-parent, auto. Alias entries in a panel list still count toward its fan-out.
+# Valid values: opus, sonnet, haiku, fable, inherit-parent, auto. A model can take an effort, such as `opus xhigh`: pass `model: opus` and `effort: xhigh`. Alias entries in a panel list still count toward its fan-out.
 feature, refactoring: sonnet
 bug-fix: sonnet
 perf-issue: sonnet
