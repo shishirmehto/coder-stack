@@ -29,7 +29,7 @@ Merge `<pack>` into `.claude/automations/issue-bot/`:
 
 Copy `<pack>/agents/issue-bot-reader.md` and `<pack>/agents/issue-bot-editor.md` to `.claude/agents/`. Check that neither file's `tools` line names an MCP tool. That line is the only thing keeping workers away from Slack.
 
-A cloud run doesn't install plugins, so the coder-stack skills the operational files name must be committed as project skills. Copy each of these directories from `${CLAUDE_SKILL_DIR}/../<name>/` to `.claude/skills/<name>/`:
+A cloud run doesn't install plugins, so the sstack skills the operational files name must be committed as project skills. Copy each of these directories from `${CLAUDE_SKILL_DIR}/../<name>/` to `.claude/skills/<name>/`:
 
 - `how`
 - `why`
@@ -42,9 +42,9 @@ A cloud run doesn't install plugins, so the coder-stack skills the operational f
 - `principle-fix-root-causes`
 - `principle-prove-it-works`
 
-The copied set is self-contained for the runs. No copied skill hands off to coder-mode. Two copies mention a coder-stack skill that isn't copied, **show-me-your-work** and **build-the-lever**, as pointers rather than steps, so a run that can't load them loses nothing it needs.
+The copied set is self-contained for the runs. No copied skill hands off to coder-mode. Two copies mention an sstack skill that isn't copied, **show-me-your-work** and **build-the-lever**, as pointers rather than steps, so a run that can't load them loses nothing it needs.
 
-Tell the user two things about the copies. In this repository, the short form `/how` now runs the project copy, while `/coder-stack:how` still runs the plugin's. And the copies don't update with the plugin, so rerun this step after a coder-stack update.
+Tell the user two things about the copies. In this repository, the short form `/how` now runs the project copy, while `/sstack:how` still runs the plugin's. And the copies don't update with the plugin, so rerun this step after an sstack update.
 
 ## 2. Write the configuration
 

@@ -1,5 +1,5 @@
 {
-  "name": "@coder-stack/statechart",
+  "name": "@sstack/statechart",
   "private": true,
   "type": "module",
   "scripts": {

@@ -2,7 +2,7 @@
 
 Two cloud scheduled tasks that work one Slack issue channel. Triage reads each new report and posts one verdict in its thread. Repro reproduces confirmed bugs through the app's real UI, verifies existing fixes, and may open a small draft pull request.
 
-The files here are a dormant pack. They aren't plugin skills and don't appear in the slash menu. Run `/coder-stack:setup-issue-bot` in the repository that should run the tasks. It copies this pack to `<repo>/.claude/automations/issue-bot/` and walks through the rest. The human walkthrough is [docs/automations.md](https://github.com/shishirmehto/coder-stack/blob/main/docs/automations.md) in the coder-stack repository.
+The files here are a dormant pack. They aren't plugin skills and don't appear in the slash menu. Run `/sstack:setup-issue-bot` in the repository that should run the tasks. It copies this pack to `<repo>/.claude/automations/issue-bot/` and walks through the rest. The human walkthrough is [docs/automations.md](https://github.com/shishirmehto/coder-stack/blob/main/docs/automations.md) in the sstack repository.
 
 ## What each task does
 
@@ -46,7 +46,7 @@ That holds only for a task created outside any Claude project. A scheduled task 
 |---|---|
 | `.claude/automations/issue-bot/` | This pack, copied whole |
 | `.claude/agents/issue-bot-reader.md`, `issue-bot-editor.md` | The two workers, copied from [`agents/`](agents/) |
-| `.claude/skills/<name>/` | Copies of the coder-stack skills the operational files use |
+| `.claude/skills/<name>/` | Copies of the sstack skills the operational files use |
 | `.claude/skills/verify-<app>/` | The control skill and feature map, from `/create-verification-skill` |
 | `.claude/issue-bot/` | Your configuration, routing map, and any feature map, outside the pack so a refresh never overwrites them |
 | `.claude/settings.json` | The Slack guard hook and the merge checkpoint, from [`templates/settings.example.json`](templates/settings.example.json) |

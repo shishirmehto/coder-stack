@@ -2,7 +2,7 @@
 
 The issue bot does not know how to start or drive every app. The user must configure one control skill or adapter that implements this contract for the target app.
 
-coder-stack's `/create-verification-skill` generates one: a project skill at `.claude/skills/verify-<app>/` with a `features/` folder that maps each user-facing feature. Run it first, then check the result against this contract and fill the gaps with `/maintain-verification-skill`. The two gaps it most often leaves are the screen recording and the per-feature reset.
+sstack's `/create-verification-skill` generates one: a project skill at `.claude/skills/verify-<app>/` with a `features/` folder that maps each user-facing feature. Run it first, then check the result against this contract and fill the gaps with `/maintain-verification-skill`. The two gaps it most often leaves are the screen recording and the per-feature reset.
 
 Set its skill name in `control.skill_name`.
 

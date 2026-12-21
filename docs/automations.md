@@ -1,10 +1,10 @@
 # Automations
 
-This page covers how coder-stack runs work without you at the keyboard: which Claude Code surface starts a run, how to set the limits a run works inside (auto mode), and two worked setups. The **issue bot** triages Slack bug reports and reproduces them into draft pull requests. A **bot UI** is a page whose buttons start a cloud run.
+This page covers how sstack runs work without you at the keyboard: which Claude Code surface starts a run, how to set the limits a run works inside (auto mode), and two worked setups. The **issue bot** triages Slack bug reports and reproduces them into draft pull requests. A **bot UI** is a page whose buttons start a cloud run.
 
 ## What can start a run
 
-| Surface | Starts a run when | Runs where | coder-stack uses it for |
+| Surface | Starts a run when | Runs where | sstack uses it for |
 |---|---|---|---|
 | `/loop` | An interval passes, or Claude's own pacing, inside one open session. Jobs expire after 7 days | Your session | The Autonomous run and Autopilot playbooks in `/coder-mode` |
 | Desktop scheduled task | A local schedule fires while the Claude app is open | Your machine | Recurring local chores |
@@ -35,12 +35,12 @@ A scheduled task created inside a Claude project runs as a project thread. A pro
 
 Two limits follow from that table:
 
-- **coder-stack can't ship an `autoMode` block.** A plugin's settings carry only `agent` and `subagentStatusLine`. Claude Code also ignores `autoMode` in a repository's `.claude/settings.json`, so a cloned repo can't widen what it is allowed to do.
+- **sstack can't ship an `autoMode` block.** A plugin's settings carry only `agent` and `subagentStatusLine`. Claude Code also ignores `autoMode` in a repository's `.claude/settings.json`, so a cloned repo can't widen what it is allowed to do.
 - **A cloud run's limits live in the repository.** For cloud scheduled tasks, put hard lines in `permissions.deny` or a hook and soft rules in `CLAUDE.md`. Organization-wide rules go in server-managed settings.
 
-### coder-stack's baseline for your own sessions
+### sstack's baseline for your own sessions
 
-Run `/auto-mode-setup` once in a project you work in. It drafts `autoMode.environment` entries from the project and your recent sessions and writes them to `~/.claude/settings.json`. Then add coder-stack's rules beside the drafted ones. Keep `"$defaults"` in each list, or you replace the built-in rules. `/auto-mode-setup` writes `environment` without `"$defaults"`, so check its result with `claude auto-mode config` and add `"$defaults"` as the first entry if you want the built-in entries kept:
+Run `/auto-mode-setup` once in a project you work in. It drafts `autoMode.environment` entries from the project and your recent sessions and writes them to `~/.claude/settings.json`. Then add sstack's rules beside the drafted ones. Keep `"$defaults"` in each list, or you replace the built-in rules. `/auto-mode-setup` writes `environment` without `"$defaults"`, so check its result with `claude auto-mode config` and add `"$defaults"` as the first entry if you want the built-in entries kept:
 
 ```json
 {
@@ -64,7 +64,7 @@ Run `/auto-mode-setup` once in a project you work in. It drafts `autoMode.enviro
 }
 ```
 
-The `ask` rules match coder-stack's shipping rule: an agent opens and updates pull requests, and a person approves the merge. They catch `gh pr merge` written plainly, not every way to merge, so the `soft_deny` line backs them up inside the classifier.
+The `ask` rules match sstack's shipping rule: an agent opens and updates pull requests, and a person approves the merge. They catch `gh pr merge` written plainly, not every way to merge, so the `soft_deny` line backs them up inside the classifier.
 
 Check the result:
 
@@ -113,7 +113,7 @@ Without a relay, both tasks run hourly and sweep the channel. Triage picks up re
 
 ### Set it up
 
-1. **Run the setup skill.** In the target repository, run `/coder-stack:setup-issue-bot`. It copies the pack to `.claude/automations/issue-bot/`. It also copies the two worker agents to `.claude/agents/`, and the coder-stack skills the runs use to `.claude/skills/`, since cloud runs don't install plugins. It writes `.claude/issue-bot/configuration.yaml` with your channel, tracker, and budgets.
+1. **Run the setup skill.** In the target repository, run `/sstack:setup-issue-bot`. It copies the pack to `.claude/automations/issue-bot/`. It also copies the two worker agents to `.claude/agents/`, and the sstack skills the runs use to `.claude/skills/`, since cloud runs don't install plugins. It writes `.claude/issue-bot/configuration.yaml` with your channel, tracker, and budgets.
 2. **Give it a way to drive your app.** Setup offers `/create-verification-skill`. Its output, `.claude/skills/verify-<app>/` and that folder's feature map, is what the repro task drives. Add a setup script to the cloud environment that installs browsers and app dependencies. Then run the nine-step adapter check in a cloud session.
 3. **Commit the guardrails.** Setup merges a PreToolUse hook into `.claude/settings.json` that runs on every Slack tool. A subagent may only read Slack. Besides reads, only posts, file shares, and reactions are allowed. In the source channel, posts and file shares must be thread replies. If the hook can't check a call, or crashes, the call is blocked. Setup also adds `ask` rules on merging, and appends the run boundaries to `CLAUDE.md`.
 4. **Commit and push to the default branch.** Cloud runs clone the default branch, so nothing works until it's there.
@@ -134,7 +134,7 @@ A cloud scheduled task can trigger on GitHub events directly, including **Issue*
 
 ## Walkthrough: a bot UI
 
-Run `/coder-stack:make-bot-ui` when you want a page or dashboard whose buttons start a cloud run. The skill walks through five steps:
+Run `/sstack:make-bot-ui` when you want a page or dashboard whose buttons start a cloud run. The skill walks through five steps:
 
 1. Draft the task's saved prompt. It names the JSON fields the buttons send and treats the payload as untrusted.
 2. Create the task with an API trigger at [claude.ai/code/routines](https://claude.ai/code/routines), and copy its Fire URL and token.

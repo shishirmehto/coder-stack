@@ -1,15 +1,18 @@
 {
-  "name": "coder-stack",
-  "description": "Marketplace for the coder-stack Claude Code plugin.",
+  "name": "sstack",
+  "description": "Marketplace for the sstack Claude Code plugin.",
   "owner": {
     "name": "Shishir Mehto",
     "url": "https://github.com/shishirmehto"
   },
   "plugins": [
     {
-      "name": "coder-stack",
+      "name": "sstack",
       "source": "./",
       "description": "Skills and agents that set how a coding agent works: short, detailed replies, deliberate subagents, simple code, and proof that each change works."
     }
-  ]
+  ],
+  "renames": {
+    "coder-stack": "sstack"
+  }
 }

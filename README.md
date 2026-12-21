@@ -1,17 +1,17 @@
-# coder-stack
+# sstack
 
 A Claude Code plugin of skills and agents that set how a coding agent works: short, detailed replies, deliberate use of subagents, simple code, and proof that each change works.
 
 ## What's included
 
-- **`/coder-stack:coder-mode`**: the entry point. It sets the working style and hands off to another skill when that skill's trigger fires.
-- **`/coder-stack:coder-help`**: answers questions about coder-stack and picks the skill, playbook, or principle for a task.
+- **`/sstack:coder-mode`**: the entry point. It sets the working style and hands off to another skill when that skill's trigger fires.
+- **`/sstack:coder-help`**: answers questions about sstack and picks the skill, playbook, or principle for a task.
 - **Workflow skills**: `how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `reflect`, `figure-it-out`, `tdd`, `recall`, `teach`, `ketchup`, `correct`, `sharpen`, `in-your-own-words`, `show-me-your-work`, `blast-radius`, `benchmark-checklist`, and others.
 - **Verification skills**: `create-verification-skill` and `maintain-verification-skill` give agents a scripted way to drive your app. `create-formal-verification-skill`, `maintain-formal-verification-skill`, and `statechart` check properties that tests rarely reach, such as races and state machines.
 - **Writing skills**: `unslop`, `technical-writing`, and `no-comments`.
 - **Automation skills**: `make-bot-ui` builds a page whose buttons start a cloud scheduled task. `setup-issue-bot` installs the issue bot, two cloud scheduled tasks that triage Slack bug reports and reproduce them into draft pull requests. [`docs/automations.md`](docs/automations.md) walks through both and covers how to define your auto mode.
 - **24 `principle-*` skills**: one engineering principle each. `coder-mode` cites them when they shape a decision.
-- **Two agents**: `coder-stack:coder-agent`, which runs a whole session in coder-mode's style (`claude --agent coder-stack:coder-agent`) or serves as the delegate coder-mode spawns for code-writing and helper tasks, and `coder-stack:comment-sicko`, which reviews code comments.
+- **Two agents**: `sstack:coder-agent`, which runs a whole session in coder-mode's style (`claude --agent sstack:coder-agent`) or serves as the delegate coder-mode spawns for code-writing and helper tasks, and `sstack:comment-sicko`, which reviews code comments.
 
 Skills live in [`skills/`](skills/), agents in [`agents/`](agents/), and the plugin manifest in [`.claude-plugin/`](.claude-plugin/). [`automations/`](automations/) holds packs that setup skills copy into your repository. They aren't plugin skills.
 
@@ -21,31 +21,43 @@ In Claude Code:
 
 ```
 /plugin marketplace add shishirmehto/coder-stack
-/plugin install coder-stack@coder-stack
+/plugin install sstack@sstack
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install coder-stack --marketplace shishirmehto/coder-stack
+claude plugin install sstack --marketplace shishirmehto/coder-stack
 ```
 
 Restart Claude Code, then:
 
-1. Run `/coder-stack:setup-coder-stack` in a project to choose a model per role. This writes `.claude/coder-stack-models.md` in that project.
-2. Run `/coder-stack:coder-mode` to start working in the style.
+1. Run `/sstack:setup-sstack` in a project to choose a model per role. This writes `.claude/sstack-models.md` in that project.
+2. Run `/sstack:coder-mode` to start working in the style.
 
-Plugin skills are namespaced, so every skill is `/coder-stack:<name>` and every agent is `coder-stack:<name>`. The short form, such as `/coder-mode`, also works when no other installed skill has that name.
+Plugin skills are namespaced, so every skill is `/sstack:<name>` and every agent is `sstack:<name>`. The short form, such as `/coder-mode`, also works when no other installed skill has that name.
 
 ## Updates
 
 The plugin has no `version` field, so each commit on `main` is a new version. To update by hand:
 
 ```bash
-claude plugin update coder-stack@coder-stack
+claude plugin update sstack@sstack
 ```
 
-To update on startup instead, open `/plugin`, go to **Marketplaces**, select `coder-stack`, and choose **Enable auto-update**. Third-party marketplaces have auto-update off by default.
+To update on startup instead, open `/plugin`, go to **Marketplaces**, select `sstack`, and choose **Enable auto-update**. Third-party marketplaces have auto-update off by default.
+
+## Upgrade from coder-stack
+
+sstack was called coder-stack. The GitHub repository keeps its old address. If you installed the plugin under the old name, swap the marketplace and reinstall:
+
+```bash
+claude plugin marketplace remove coder-stack
+claude plugin marketplace add shishirmehto/coder-stack
+claude plugin install sstack@sstack
+```
+
+If you installed from a clone, pull `main` and use its path in the second command. Restart Claude Code, then run `/sstack:setup-sstack` in each project that has a `.claude/coder-stack-models.md`. It carries your model choices over to `.claude/sstack-models.md`. Until you run it, that project uses the default models.
 
 ## Develop
 
@@ -56,10 +68,10 @@ claude plugin marketplace add ~/git/coder-stack
 ```
 
 ```bash
-claude plugin install coder-stack@coder-stack
+claude plugin install sstack@sstack
 ```
 
-Edits take effect at the next session start, or run `/reload-plugins` in a running session. Both marketplaces are named `coder-stack`, so add either your clone or the GitHub repo, not both.
+Edits take effect at the next session start, or run `/reload-plugins` in a running session. Both marketplaces are named `sstack`, so add either your clone or the GitHub repo, not both.
 
 To try a branch for one session without installing it:
 
