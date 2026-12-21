@@ -6,7 +6,7 @@ A Claude Code plugin of skills and agents that set how a coding agent works: sho
 
 - **`/coder-stack:coder-mode`**: the entry point. It sets the working style and hands off to another skill when that skill's trigger fires.
 - **`/coder-stack:coder-help`**: answers questions about coder-stack and picks the skill, playbook, or principle for a task.
-- **Workflow skills**: `how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `reflect`, `figure-it-out`, `tdd`, `recall`, `teach`, `ketchup`, `correct`, `sharpen`, `in-your-own-words`, `show-me-your-work`, `blast-radius`, `benchmark-checklist`, and others.
+- **Workflow skills**: `how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `reflect`, `ruminate`, `figure-it-out`, `tdd`, `recall`, `teach`, `ketchup`, `correct`, `sharpen`, `reframe`, `no-prose`, `in-your-own-words`, `show-me-your-work`, `blast-radius`, `benchmark-checklist`, and others.
 - **Verification skills**: `create-verification-skill` and `maintain-verification-skill` give agents a scripted way to drive your app. `create-formal-verification-skill`, `maintain-formal-verification-skill`, and `statechart` check properties that tests rarely reach, such as races and state machines.
 - **Writing skills**: `unslop`, `technical-writing`, and `no-comments`.
 - **Automation skills**: `make-bot-ui` builds a page whose buttons start a cloud scheduled task. `setup-issue-bot` installs the issue bot, two cloud scheduled tasks that triage Slack bug reports and reproduce them into draft pull requests. [`docs/automations.md`](docs/automations.md) walks through both and covers how to define your auto mode.
@@ -74,7 +74,7 @@ claude plugin validate .
 ```
 
 ```bash
-cd skills/coder-mode/scripts && bun test watch-pr check-plan
+cd skills/coder-mode/scripts && bun test watch-pr
 ```
 
 The issue bot's Slack guard hook has its own tests:
@@ -89,6 +89,12 @@ node --test automations/issue-bot/hooks/guard-slack-thread.test.mjs
 cd skills/statechart/scripts && npm install && npm test
 ```
 
+`ruminate` has tests for its transcript script:
+
+```bash
+python3 skills/ruminate/scripts/test_extract_conversations.py
+```
+
 `claude plugin validate --strict` fails on the missing `version`. That is expected, so leave out `--strict`.
 
 ## Requirements
@@ -99,7 +105,7 @@ cd skills/statechart/scripts && npm install && npm test
 
 ## Port notes
 
-[`docs/port-notes.md`](docs/port-notes.md) lists what changed from upstream and what was left out.
+[`docs/port-notes.md`](docs/port-notes.md) lists what changed from upstream, what was left out, and how to bring in later upstream changes. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) holds the upstream license.
 
 ## Roadmap
 

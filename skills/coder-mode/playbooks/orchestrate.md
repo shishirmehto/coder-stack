@@ -2,7 +2,7 @@
 
 **You run the program, never the code. Decide which agent does each piece of work, then check what each one produces.** For a standing project handed to one coordinator chat: multi-day, many stacked PRs, dozens to hundreds of subagents, few human turns. One task driven to a predicate is Autonomous run. One ambitious run that needs a bespoke workflow is figure-it-out. Work that one agent could finish inside the session's budget is not a program.
 
-Run it with your own tools. Spawn workers with the `Agent` tool. Keep the program's state in a tracker file, `notes.md`, in the agent store. The agent store is a directory outside the repo that you create once and name by absolute path in every kickoff. Watch each PR with PR and CI event subscriptions when your harness has them. The one loop is the hourly audit tick the plan arms with `/loop 1h`. Never poll a worker, a PR, or CI in a loop of your own, call no scripts, and never relay messages or status between agents.
+Run it with your own tools. Spawn workers with the `Agent` tool. Keep the program's state in a tracker file, `notes.md`, in the agent store. The agent store is a directory outside the repo that you create once and name by absolute path in every kickoff. Watch each PR with PR and CI event subscriptions when your harness has them. The one loop is an hourly audit tick that you arm with `/loop 1h`. Never poll a worker, a PR, or CI in a loop of your own, call no scripts, and never relay messages or status between agents.
 
 #### Topology
 

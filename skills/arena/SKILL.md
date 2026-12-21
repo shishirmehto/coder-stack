@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
 3. Pick the runners. Use the `arena runners` line in `.claude/coder-stack-models.md`. If the sheet or that line is missing, default to one each on `opus` and `sonnet`. An `auto` or `inherit-parent` entry in this line means the parent model, so omit `model` for it. Each model the Agent tool accepts (`opus`, `sonnet`, `haiku`, `fable`) is its own family. If the Agent tool rejects an entry, drop that seat and say so. If dropped seats leave fewer than two runners, add runners until there are two, or one when the line has one entry. Run each added runner on a remaining runner's model, or omit `model` so it runs on the parent model when none remain, and say so. Spawn more runners when the arena covers multiple design directions. Use the same model N times when the work is generation-bound rather than judgment-sensitive.
-4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
+4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill. Write any shared input (a spec test, a fixture) before fan-out and name it in the prompt.
 
 ## Phase B: Fan out
 
@@ -22,9 +22,11 @@ Spawn all N subagents in one message with `run_in_background: true`, each with t
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 
+Don't write into the tree the candidates read until they finish. A file that appears mid-run means the candidates design against different inputs.
+
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one model from the `arena cross-judge pool` line in `.claude/coder-stack-models.md`. If the sheet or that line is missing, choose from `opus` and `sonnet`. Spawn one read-only judge subagent (the prompt forbids edits). The judge is never from the parent's family, as Phase A step 3 defines families. Try only the entries from another family, in pool order. An `auto` or `inherit-parent` entry is the parent model, so it never judges. With the default pool, an `opus` parent gets `sonnet`, and a parent on any other model gets `opus`. If the Agent tool rejects an entry, move to the next one. If no entry from another family runs, try the default pool's entries from another family the same way. If none of those runs, skip the judge, pick the base alone in Phase D, and say so. If you do not know the parent's model, try the pool's real entries in pool order and say that the family check did not run. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with your reading in Phase D. Don't spawn it while candidates are still writing.
+After all Phase B candidates complete, choose one model from the `arena cross-judge pool` line in `.claude/coder-stack-models.md`. If the sheet or that line is missing, choose from `opus` and `sonnet`. Spawn one read-only judge subagent (the prompt forbids edits). The judge is never from the parent's family, as Phase A step 3 defines families. Try only the entries from another family, in pool order. An `auto` or `inherit-parent` entry is the parent model, so it never judges. With the default pool, an `opus` parent gets `sonnet`, and a parent on any other model gets `opus`. If the Agent tool rejects an entry, move to the next one. If no entry from another family runs, try the default pool's entries from another family the same way. If none of those runs, skip the judge, pick the base alone in Phase D, and say so. If you do not know the parent's model, try the pool's real entries in pool order and say that the family check did not run. The judge sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with your reading in Phase D. Don't spawn it while candidates are still writing. Convergence does not waive the judge.
 
 ## Phase D: Pick a base
 
@@ -36,7 +38,7 @@ Pick the base a future maintainer can extend most easily without breaking invari
 
 Walk each losing candidate once more for what is worth carrying into the base, usually one or two things per candidate, not most of it. Fold each graft in by hand, per the **redesign-from-first-principles** principle skill, so the result stays coherent under one mental model. Don't paste mechanically.
 
-If the candidates converge on one shape, that is strong agreement. Note it and ship the consensus shape. No graft is needed. If they wildly diverge, Phase A was under-specified. Reframe and re-run rather than averaging the divergence.
+If the candidates converge on one shape, that is strong agreement. Note it and ship the consensus shape. No graft is needed. Candidates that differ on anything worth grafting have not converged. If they wildly diverge, Phase A was under-specified. Reframe and re-run rather than averaging the divergence.
 
 ## Phase F: Verify
 
