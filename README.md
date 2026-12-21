@@ -74,7 +74,7 @@ claude plugin validate .
 ```
 
 ```bash
-cd skills/coder-mode/scripts && bun test watch-pr check-plan
+cd skills/coder-mode/scripts && bun test watch-pr
 ```
 
 The issue bot's Slack guard hook has its own tests:

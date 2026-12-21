@@ -29,7 +29,8 @@ Also changed:
 - `docs/guide` is dropped. It is a Cursor walkthrough.
 - The multi-vendor review panels are Claude-only now. `arena`, `interrogate`, and `architect` compare Claude models against each other.
 - `/statechart` has no Lean 4 proof support (upstream `4d5593e`).
-- Upstream `bf0c7cd` and `2f87c85` cut most skills to much shorter texts, removed the subagents from `how`, `why`, `reflect`, and `architect`, and dropped the Orchestrate playbook. coder-stack keeps the longer versions, which carry its own session lessons.
+- Upstream `bf0c7cd` and `2f87c85` cut most skills to much shorter texts and removed the subagents from `how`, `why`, `reflect`, and `architect`. coder-stack keeps its longer skills, which carry its own session lessons. It takes the shorter Babysit, Multi-phase plan, and Opening a PR playbooks, and drops the plan checker script that only the longer plan used.
+- The Orchestrate playbook stays, although upstream `2f87c85` deleted it. So do the playbook steps that run `how`, because `how` still uses subagents here, and the lessons added to Feature, Perf issue, Shipping, Autopilot-full, and Authoring a skill.
 - Upstream's default models are not used. `/setup-coder-stack` owns the defaults here.
 
 ## Skills from Lauren Tan's other repositories
@@ -45,6 +46,8 @@ Reviewed [noodle](https://github.com/poteto/noodle) at `82d2921` (2026-03-19) an
 ## Bring in upstream changes
 
 Last reviewed upstream commit: `aa9d1df` (2026-12-03).
+
+Use `cursor/plugins`. `poteto/plugins` is an older fork whose main branch stops at `74dd229` (2026-06-06).
 
 1. In a clone of `cursor/plugins`, list what is new: `git log --oneline aa9d1df..origin/main -- pstack`. Swap in the commit recorded above.
 2. Sort each commit into port, adapt, or skip. A bug fix or a new skill usually ports. A change to text that coder-stack has edited needs a merge by hand, so that its own lessons survive.
