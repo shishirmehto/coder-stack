@@ -43,7 +43,7 @@ When the model sheet is missing and it matters, ask whether the user wants to pi
 
 Installing changes nothing until a skill loads. Most workflow skills load only when the user types them or when `/coder-mode` runs them. The principle skills, `/setup-coder-stack`, and the skills that `/coder-mode` hands off to can also load on their own when a request matches their description. The [README](../../README.md) covers install, updates, and working from a local clone. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
-If cost is the worry, say where the tokens go and how to spend fewer. coder-stack spends extra tokens on subagents and review panels. Rerun `/setup-coder-stack` and pick cheaper models, such as `sonnet` or `haiku`. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Reasoning effort follows the session's effort setting, not the sheet. Save `/coder-mode` for work that needs rigor.
+If cost is the worry, say where the tokens go and how to spend fewer. coder-stack spends extra tokens on subagents and review panels. Rerun `/setup-coder-stack` and pick cheaper models, such as `sonnet` or `haiku`. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. A role can also name a lower effort, such as `sonnet low`. Without one, it runs at the subagent's usual level. Save `/coder-mode` for work that needs rigor.
 
 ## Start a task with `/coder-mode`
 
@@ -65,6 +65,7 @@ The default answer is `/coder-mode`, which runs most of the others when its step
 | Do any non-trivial task with rigor | [`/coder-mode`](../coder-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/sharpen`](../sharpen/SKILL.md) |
+| Learn the expert words for what they are building, and get their description rewritten with them | [`/reframe`](../reframe/SKILL.md) |
 | Know how code works now, or where new code should live | [`/how`](../how/SKILL.md) |
 | Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |
@@ -97,6 +98,7 @@ The default answer is `/coder-mode`, which runs most of the others when its step
 | Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
+| Cut agent-facing docs, rules, and skills: turn enforceable rules into checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
 | Find their way around coder-stack | `/coder-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
@@ -108,6 +110,8 @@ Close calls:
 - `/architect` implements right after it settles the design. Add "with checkpoint" to review the design before it writes code.
 - `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
+- `/sharpen` deepens a prompt that already names the right problem. `/reframe` finds the right words when the user can only describe it loosely.
+- `/correct` starts from mistakes agents repeat and encodes fixes. `/no-prose` starts from the existing docs, rules, and skills and deletes what does not earn its place.
 - `/figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.
 
 Not in coder-stack:
