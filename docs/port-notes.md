@@ -1,6 +1,6 @@
 # coder-stack port notes
 
-Upstream is [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
+This file records how adapted skills differ from their sources, called upstream below. [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) lists the sources and their licenses.
 
 Ships as the `coder-stack` Claude Code plugin, with skills in `skills/` and agents in `agents/`. Entry point is `/coder-stack:coder-mode`.
 
